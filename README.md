@@ -108,6 +108,18 @@ while testing.
 - **Model errors** usually mean the key does not match `AI_PROVIDER`, or `AI_MODEL` names a
   model that provider does not offer.
 
+## Demo page
+
+A demo page at `/demo` shows the chatbot on top of a customer page. The page has:
+
+- A full-bleed iframe of the page set in `DEMO_SITE_URL` (`src/components/demo/demo-shell.tsx`)
+- An in-page chat card (not a popup bubble) that slides in after 2 seconds
+- Three suggested prompts and a call-to-action button after meaningful interactions
+- A separate API route at `/api/chat/demo` with its own system prompt, which reads the Knowledge Base through `knowledge_base_search` and `knowledge_base_read`
+
+Replace the placeholders before you present it: `[COMPANY NAME]`, `[LINK TO SITE HERE]`, `[REPORT NAME]` and `[LOGO HERE]`.
+The demo uses the same Sanity Context MCP connection as the main chatbot.
+
 ## Versions
 
 | Package                        | Version used | Note                                              |
